@@ -1,0 +1,17 @@
+﻿<h3>Delete Product</h3>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Product ID</label>
+        <input type="number" name="id" class="form-control" required />
+    </div>
+
+    <button class="btn btn-danger">Delete</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mt-3">
+        @ViewBag.Error
+    </div>
+}

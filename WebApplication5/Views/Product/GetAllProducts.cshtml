@@ -1,0 +1,25 @@
+﻿@model List<Product>
+
+<h2 class="mb-3">All Products</h2>
+
+<table class="table table-striped table-hover table-bordered align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th style="width: 60px;">Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category name</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td class="text-center">@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Price</td>
+                <td>@product.Category.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

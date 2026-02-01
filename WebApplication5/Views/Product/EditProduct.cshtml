@@ -1,0 +1,37 @@
+﻿@model Product
+@{
+    var categories = ViewBag.Categories as List<Category>;
+}
+
+<h3>Edit Product</h3>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="mb-3">
+        <label>Category</label>
+        <select asp-for="CategoryId" class="form-select">
+            @foreach (var c in categories)
+            {
+                <option value="@c.Id"
+                        selected="@(c.Id == Model.CategoryId)">
+                    @c.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+</form>
